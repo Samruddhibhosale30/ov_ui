@@ -92,6 +92,7 @@ export class UserRegistration implements OnInit {
       (error) => {
         this.errorMessage = 'Failed to load countries.';
       }
+      
     );
 
   }
@@ -117,6 +118,16 @@ export class UserRegistration implements OnInit {
 
   onStateChange(stateCode: string) {
     // call city api to get cities for selected state
+    this.userService.getCities(stateCode).subscribe(
+      (response: APIResponse<DropdownModel[]>) => {
+        if (response && response.data) {
+          this.cities = response.data;
+        }
+      },
+      (error) => {
+        this.errorMessage = 'Failed to load cities.';
+      }
+    );
   }
 
   onSubmit(): void {

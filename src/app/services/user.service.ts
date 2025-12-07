@@ -16,7 +16,10 @@ export class UserService {
         return this.httpClient.get<APIResponse<DropdownModel[]>>(URLConstants.BASE_URL + URLConstants.GET_COUNTRIES);
     }
     public getStates(countryCode: string): Observable<APIResponse<DropdownModel[]>> {
-        return this.httpClient.get<APIResponse<DropdownModel[]>>(URLConstants.BASE_URL + URLConstants.GET_STATES + countryCode);
+        return this.httpClient.get<APIResponse<DropdownModel[]>>(URLConstants.BASE_URL + URLConstants.GET_STATES + countryCode); 
 }
+    public getCities(stateCode: string): Observable<APIResponse<DropdownModel[]>> {
+        return this.httpClient.get<APIResponse<DropdownModel[]>>(URLConstants.BASE_URL + URLConstants.GET_CITIES + stateCode); 
+    }
 }
 
